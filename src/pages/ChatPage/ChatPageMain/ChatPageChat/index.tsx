@@ -111,7 +111,7 @@ const ChatPageChat: React.FC = () => {
         threshold: 0.1,
       };
 
-      let timeoutId: NodeJS.Timeout | null;
+      let timeoutId: ReturnType<typeof setTimeout> | null;
       const fetchCallback: IntersectionObserverCallback = (
         entries,
         observer,
