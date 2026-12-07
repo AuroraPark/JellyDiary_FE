@@ -1,0 +1,15 @@
+name: Verify README startup
+on: push
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: |
+          npm install
+          npm run build
+          npm run dev -- --host 127.0.0.1 > /tmp/app.log 2>&1 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:5173/ || { cat /tmp/app.log; exit 1; }
